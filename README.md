@@ -13,6 +13,7 @@
 - [System Prompts](#system-prompts)
 - [Repository Contents](#repository-contents)
 - [Website](#website)
+- [Videos](#videos)
 - [Get in Touch](#get-in-touch)
 
 ## Overview
@@ -91,6 +92,15 @@ The following files contain the detailed system prompts for implementing the LSC
 ## Website
 
 For more information, interactive demos, and in-depth blog articles on the LSC protocol, HDLF format, and LLM Wiki architecture, visit the official website: [https://marcoand75-llmwiki.v6.rocks/](https://marcoand75-llmwiki.v6.rocks/)
+
+## Videos
+
+Check out these video demonstrations and explanations:
+
+- [Video 1: LSC Protocol Demo](https://youtu.be/iMlAUREmSuc)
+- [Video 2: HDLF Format Explanation](https://youtu.be/BSwk05wLl4g)
+
+Full playlist: [LLM Wiki and LSC Protocol Videos](https://www.youtube.com/playlist?list=PLArWaH2M2OeJFDHHadBnkjkEMNTyX3FNL)
 
 ---
 
