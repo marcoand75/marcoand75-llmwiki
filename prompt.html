@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="it" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n-title="prompt.title">System prompt LSC — LLM Wiki</title>
+  <meta name="description" data-i18n-description="prompt.meta" content="Prompt per encoder e decoder del protocollo LSC, con tabelle degli operatori, regole di encoding e contratto di fedeltà.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://marcoand75.github.io/marcoand75-llmwiki/prompt.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LLM Wiki &amp; LSC">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="System prompt LSC — LLM Wiki">
+  <meta property="og:description" content="Prompt per encoder e decoder del protocollo LSC, con tabelle degli operatori, regole di encoding e contratto di fedeltà.">
+  <meta property="og:url" content="https://marcoand75.github.io/marcoand75-llmwiki/prompt.html">
+  <meta property="og:image" content="https://marcoand75.github.io/marcoand75-llmwiki/assets/img/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pagina dei system prompt per encoder e decoder del protocollo LSC.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="System prompt LSC — LLM Wiki">
+  <meta name="twitter:description" content="Prompt per encoder e decoder del protocollo LSC, con tabelle degli operatori, regole di encoding e contratto di fedeltà.">
+  <meta name="twitter:image" content="https://marcoand75.github.io/marcoand75-llmwiki/assets/img/og-cover.jpg">
+  <script src="assets/theme-init.js"></script>
+  <!-- Google Analytics 4 (G-9D9PJL522K) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9D9PJL522K"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9D9PJL522K', { anonymize_ip: true });
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/i18n.js" defer></script>
+  <script src="assets/site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "System prompt LSC",
+    "url": "https://marcoand75.github.io/marcoand75-llmwiki/prompt.html",
+    "inLanguage": ["it", "en"],
+    "about": "LLM Semantic Compression prompts",
+    "author": { "@type": "Person", "name": "Marco Andreacchio", "url": "https://github.com/marcoand75" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="nav.skip">Vai al contenuto</a>
+  <header class="top" id="site-header">
+    <nav class="nav wrap" aria-label="Navigazione principale" data-i18n-attr="aria-label:nav.label">
+      <a href="index.html" class="brand" aria-label="LLM Wiki — home">
+        <span class="brand-mark" aria-hidden="true"><span class="dot"></span></span>
+        <span class="brand-name">LLM<span class="accent">Wiki</span></span>
+      </a>
+      <button id="menuToggle" class="menu-toggle" type="button" aria-controls="navLinks" aria-expanded="false" aria-label="Apri il menu" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span class="menu-label">Menu</span>
+      </button>
+      <div id="navLinks" class="nav-links">
+        <a href="https://marcoand75.github.io/" class="nav-link" data-i18n="nav.general">Sito generale</a>
+        <a href="index.html" class="nav-link" data-i18n="nav.home">Home</a>
+        <a href="protocollo.html" class="nav-link" data-i18n="nav.protocol">Protocollo</a>
+        <a href="prompt.html" class="nav-link active" aria-current="page" data-i18n="nav.prompts">Prompt</a>
+        <a href="risorse.html" class="nav-link" data-i18n="nav.resources">Risorse</a>
+        <a href="https://github.com/marcoand75/marcoand75-llmwiki" class="nav-link" target="_blank" rel="noopener noreferrer" data-i18n="nav.github">GitHub</a>
+      </div>
+      <div class="nav-actions">
+        <button id="langBtn" class="ctrl-btn lang-btn" type="button" hidden aria-label="Cambia lingua — switch language">
+          <span data-lang-code="it" class="is-current">IT</span><span class="lang-divider">/</span><span data-lang-code="en">EN</span>
+        </button>
+        <button id="themeBtn" class="ctrl-btn theme-btn" type="button" hidden>
+          <span class="theme-icon" aria-hidden="true"></span><span class="theme-text">Scuro</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content">
+    <section class="hero wrap reveal">
+      <div>
+        <h1><span class="it">System <span class="accent">prompt</span></span><span class="en">System <span class="accent">prompts</span></span></h1>
+        <p class="lead"><span class="it">I due prompt operativi del protocollo: encoder per la compressione in HDLF e decoder per l'espansione in prosa tecnica.</span><span class="en">The two operational prompts of the protocol: encoder for compression into HDLF and decoder for expansion into technical prose.</span></p>
+        <div class="cta">
+          <a class="btn primary" href="docs/prompts/encode.md"><span class="it">File encoder</span><span class="en">Encoder file</span></a>
+          <a class="btn ghost" href="docs/prompts/decode.md"><span class="it">File decoder</span><span class="en">Decoder file</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="prompt">
+      <div class="section-head reveal">
+        <div><h2><span class="it">Scegli il prompt</span><span class="en">Choose a prompt</span></h2></div>
+        <p class="section-lead"><span class="it">Le due schede mostrano le regole essenziali. Senza JavaScript i pannelli restano entrambi visibili.</span><span class="en">The two tabs show the essential rules. Without JavaScript both panels remain visible.</span></p>
+      </div>
+      <div class="tabs reveal" data-tabs>
+        <div class="tab-bar" role="tablist" aria-label="LSC prompts">
+          <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-encode" id="tabbtn-encode" type="button" data-tab="encode"><span class="it">Encoder</span><span class="en">Encoder</span></button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-decode" id="tabbtn-decode" type="button" data-tab="decode"><span class="it">Decoder</span><span class="en">Decoder</span></button>
+        </div>
+        <div class="tab-panel active" role="tabpanel" id="tab-encode" aria-labelledby="tabbtn-encode" data-tab="encode">
+          <div class="prose-grid">
+            <div>
+              <h3><span class="it">Ruolo</span><span class="en">Role</span></h3>
+              <p class="prose"><span class="it">L'encoder trasforma il testo naturale in HDLF, eliminando articoli, pronomi e riempitivi che non portano relazioni logiche. L'output è solo il blocco HDLF.</span><span class="en">The encoder transforms natural language into HDLF, removing articles, pronouns and filler that carry no logical relations. The output is only the HDLF block.</span></p>
+              <div class="table-wrap" style="margin-top:16px">
+                <table>
+                  <thead><tr><th><span class="it">Regola</span><span class="en">Rule</span></th><th><span class="it">Obbligo</span><span class="en">Requirement</span></th></tr></thead>
+                  <tbody>
+                    <tr><td><code>R02</code></td><td><span class="it">Rimuovere ogni parola non essenziale al significato logico</span><span class="en">Remove every word not essential to logical meaning</span></td></tr>
+                    <tr><td><code>R04</code></td><td><span class="it">Numeri e valori trattati come costanti immutabili</span><span class="en">Numbers and values treated as immutable constants</span></td></tr>
+                    <tr><td><code>R07</code></td><td><span class="it">Termini tecnici, path e identificativi conservati alla lettera</span><span class="en">Technical terms, paths and identifiers preserved verbatim</span></td></tr>
+                    <tr><td><code>R09</code></td><td><span class="it">Codice e pattern dentro blocchi <code>%%</code> senza parafrasi</span><span class="en">Code and patterns inside <code>%%</code> blocks without paraphrase</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <aside class="callout-grid" style="grid-template-columns:1fr">
+              <div class="callout">
+                <h3><span class="it">Output</span><span class="en">Output</span></h3>
+                <p><span class="it">Niente commenti, preamboli o prosa. Una sola riga per relazione logica.</span><span class="en">No comments, preamble or prose. One line per logical relation.</span></p>
+              </div>
+              <div class="callout">
+                <h3><span class="it">Fonte</span><span class="en">Source</span></h3>
+                <p><span class="it">Prompt completo in <a href="docs/prompts/encode.md">docs/prompts/encode.md</a>.</span><span class="en">Full prompt in <a href="docs/prompts/encode.md">docs/prompts/encode.md</a>.</span></p>
+              </div>
+            </aside>
+          </div>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="tab-decode" aria-labelledby="tabbtn-decode" data-tab="decode">
+          <div class="prose-grid">
+            <div>
+              <h3><span class="it">Ruolo</span><span class="en">Role</span></h3>
+              <p class="prose"><span class="it">Il decoder ricostruisce prosa o documentazione partendo dall'input HDLF. Gli operatori vengono tradotti in grammatica naturale; i blocchi verbatim restano invariati.</span><span class="en">The decoder reconstructs prose or documentation from HDLF input. Operators are translated into natural grammar; verbatim blocks remain unchanged.</span></p>
+              <div class="table-wrap" style="margin-top:16px">
+                <table>
+                  <thead><tr><th><span class="it">Regola</span><span class="en">Rule</span></th><th><span class="it">Obbligo</span><span class="en">Requirement</span></th></tr></thead>
+                  <tbody>
+                    <tr><td><code>D02</code></td><td><span class="it">Tradurre ogni operatore usando la tabella di decodifica</span><span class="en">Translate every operator using the decoding table</span></td></tr>
+                    <tr><td><code>D03</code></td><td><span class="it">Riprodurre esattamente i valori marcati <code>=!</code></span><span class="en">Reproduce values marked <code>=!</code> exactly</span></td></tr>
+                    <tr><td><code>D06</code></td><td><span class="it">Ripristinare i blocchi <code>%%</code> come code fence letterali</span><span class="en">Restore <code>%%</code> blocks as verbatim code fences</span></td></tr>
+                    <tr><td><code>D05</code></td><td><span class="it">Sequenze ordinate e insiemi restaurati senza riordinare</span><span class="en">Ordered sequences and sets restored without reordering</span></td></tr>
+                    <tr><td><code>D10</code></td><td><span class="it">Token ambigui segnalati con <code>[AMBIGUOUS]</code></span><span class="en">Ambiguous tokens flagged with <code>[AMBIGUOUS]</code></span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <aside class="callout-grid" style="grid-template-columns:1fr">
+              <div class="callout">
+                <h3><span class="it">Contratto di fedeltà</span><span class="en">Fidelity contract</span></h3>
+                <p><span class="it">Niente aggiunte, niente omissioni, niente parafrasi dei blocchi letterali.</span><span class="en">No additions, no omissions, no paraphrasing of verbatim blocks.</span></p>
+              </div>
+              <div class="callout">
+                <h3><span class="it">Fonte</span><span class="en">Source</span></h3>
+                <p><span class="it">Prompt completo in <a href="docs/prompts/decode.md">docs/prompts/decode.md</a>.</span><span class="en">Full prompt in <a href="docs/prompts/decode.md">docs/prompts/decode.md</a>.</span></p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="fidelity">
+      <div class="section-head reveal">
+        <div><h2><span class="it">Contratto di fedeltà</span><span class="en">Fidelity contract</span></h2></div>
+        <p class="section-lead"><span class="it">Le regole che impediscono la deriva informativa durante l'espansione JIT.</span><span class="en">The rules that prevent informational drift during JIT expansion.</span></p>
+      </div>
+      <pre class="reveal"><span class="it">~ add information not present in HDLF input
+~ remove information present in HDLF input
+~ reorder numbered sequences
+~ paraphrase verbatim blocks
+~ expose internal bracket notation in final prose
+~ hallucinate resolutions for ambiguous or missing tokens</span><span class="en">~ add information not present in HDLF input
+~ remove information present in HDLF input
+~ reorder numbered sequences
+~ paraphrase verbatim blocks
+~ expose internal bracket notation in final prose
+~ hallucinate resolutions for ambiguous or missing tokens</span></pre>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="row">
+        <span><span class="it">Autore</span><span class="en">Author</span>: <strong>Marco Andreacchio</strong> · <a href="https://github.com/marcoand75" target="_blank" rel="noopener noreferrer">marcoand75</a></span>
+        <a href="https://marcoand75.github.io/" class="footer-general" data-i18n="footer.general">← Torna al sito generale</a>
+      </div>
+      <div class="row footer-meta">
+        <span data-i18n="footer.note">Sito statico bilingue. Analytics GA4 con IP anonimizzato.</span>
+        <a href="https://github.com/marcoand75/marcoand75-llmwiki" data-i18n="footer.repo">Repository</a>
+        <a href="LICENSE" data-i18n="footer.license">Licenza</a>
+        <span><span data-i18n="footer.updated">Aggiornato il</span> <time datetime="2026-12-04">4 December 2026</time></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

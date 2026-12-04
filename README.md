@@ -1,116 +1,167 @@
-# LLM Semantic Compression (LSC) & HDLF Protocol
+# LLM Wiki & LSC — HDLF Semantic Compression
 
-## Table of Contents
-- [Overview](#overview)
-- [Key Performance Indicators](#key-performance-indicators)
-- [The HDLF Protocol Specification](#the-hdlf-protocol-specification)
-  - [Logical Operators](#1-logical-operators)
-  - [Node Structure](#2-node-structure)
-- [System Architecture: The JIT Pipeline](#system-architecture-the-jit-pipeline)
-- [Operational Guidelines](#operational-guidelines)
-  - [Semantic Deduplication](#semantic-deduplication)
-  - [Risk Management: Preventing "Summarization Drift"](#risk-management-preventing-summarization-drift)
-- [System Prompts](#system-prompts)
-- [Repository Contents](#repository-contents)
-- [Website](#website)
-- [Videos](#videos)
-- [Get in Touch](#get-in-touch)
+**Progetto bilingue (IT/EN) per la compressione semantica di knowledge base e memoria di agenti LLM.**
+**Bilingual project (IT/EN) for semantic compression of LLM knowledge bases and agent memory.**
 
-## Overview
-**LLM Semantic Compression (LSC)** is a technical protocol designed to maximize information density within AI knowledge bases and autonomous agent memory systems. By transforming natural language into the **High Density Logical Format (HDLF)**, the protocol eliminates syntactic noise (articles, pronouns, filler words) while preserving **100% of the semantic content**.
-
-This architecture directly addresses the **"Memory Wall"** problem in standard RAG systems, where context windows saturate rapidly and inference costs scale linearly with verbose text.
-
-## Key Performance Indicators
-*   **Token Savings:** 60–65% reduction compared to raw natural language.
-*   **Context Capacity:** Effectively **3× the knowledge injection** within the same token limit.
-*   **Data Integrity:** **0% semantic loss** through structural transcoding instead of lossy summarization.
-*   **Cognitive Focus:** Improves LLM reasoning by forcing the model to process only pure logical relations.
+- **Sito di progetto / Project site:** <https://marcoand75.github.io/marcoand75-llmwiki/>
+- **Sito generale / General site:** <https://marcoand75.github.io/>
+- **Repository / Repository:** <https://github.com/marcoand75/marcoand75-llmwiki>
+- **Licenza / License:** [PolyForm Noncommercial 1.0.0](LICENSE)
 
 ---
 
-## The HDLF Protocol Specification
-The **High Density Logical Format (HDLF)** represents information as structured, symbolic nodes.
+## Italiano
 
-### 1. Logical Operators
-HDLF uses a fixed set of operators with exact semantic meanings:
-| Operator | Meaning | Example |
+### Panoramica
+
+**LLM Semantic Compression (LSC)** è un protocollo per aumentare la densità informativa di knowledge base e sistemi di memoria per agenti autonomi. Il protocollo trasforma il linguaggio naturale in **High Density Logical Format (HDLF)**, eliminando il rumore sintattico (articoli, pronomi, riempitivi) e conservando relazioni, entità, condizioni, valori e identificativi.
+
+L'architettura affronta il problema del **Memory Wall** nei sistemi RAG tradizionali: context window che si saturano rapidamente e costi di inference che crescono linearmente con testo prolisso.
+
+### Indicatori di progetto
+
+I numeri seguenti sono **target dichiarati**, non garanzie universali: vanno validati con benchmark sul corpus specifico.
+
+| Indicatore | Target | Note |
 | :--- | :--- | :--- |
-| `->` | Causes / Implies / Leads to | `[SERVER: offline] -> [ERROR: 404]` |
-| `::` | Is defined as / Is a type of | `[LSC] :: [COMPRESSION: semantic]` |
-| `!=` | Contrasts / Is an exception to | `[HDLF] != [SUMMARY: lossy]` |
-| `+` | Combines with / And | `[SPEED: +40%] + [COST: -60%]` |
-| `\|` | Alternative / Or | `[MODE: RAG] | [MODE: JIT]` |
+| Risparmio token | 60–65% | rispetto al linguaggio naturale non ottimizzato |
+| Capacità context | ~3× | conoscenza iniettabile nello stesso limite di token |
+| Integrità semantica | zero-loss target | tramite trascodaggio strutturale, non sintesi lossy |
+| Cloud calls | 0 | il protocollo opera su dati locali; i prompt possono essere usati con qualsiasi backend |
 
-### 2. Node Structure
-Information is organized into hierarchical domain tags with one logical relation per line:
-```text
-[DOMAIN_TAG]
-[ENTITY_KEY: value]
-[ENTITY] -> [EFFECT]
-[CONDITION] -> [ACTION: parameter]
+### Architettura JIT
+
+1. **Ingestion** — documenti, PDF, wiki e note vengono normalizzati in unità logiche.
+2. **Compression** — l'encoder LSC trascodifica l'unità in nodi HDLF per la conservazione.
+3. **Query** — la ricerca semantica recupera solo i nodi pertinenti e li assembla in un prompt denso.
+4. **JIT Expansion** — il decoder espande i nodi in prosa professionale solo quando serve la risposta.
+
+### Operatori HDLF (sintesi)
+
+| Operatore | Significato |
+| :--- | :--- |
+| `->` | causa / implica / produce |
+| `::` | definisce / è |
+| `!=` | contrasto / eccezione |
+| `+` | combina / e |
+| `\|` | alternativa / oppure |
+
+Il registro completo, con cardinalità, integrità, nesting e priorità delle regole, è nella pagina [Protocollo](https://marcoand75.github.io/marcoand75-llmwiki/protocollo.html) e nei prompt in [`docs/prompts/`](docs/prompts/).
+
+### Prompt di sistema
+
+- [`docs/prompts/encode.md`](docs/prompts/encode.md) — encoder: testo naturale → HDLF.
+- [`docs/prompts/decode.md`](docs/prompts/decode.md) — decoder: HDLF → prosa o documentazione.
+
+### Struttura del repository
+
+- `index.html`, `protocollo.html`, `prompt.html`, `risorse.html` — sito bilingue senza build.
+- `docs/prompts/` — system prompt LSC.
+- `docs/specifications/` — specifiche PDF.
+- `assets/` — design system, script condivisi, dizionario IT/EN e immagini ottimizzate.
+- `tools/check_site.py` — validazione statica del sito.
+- `SITE_STANDARD.md` — standard per siti statici bilingue.
+- `LICENSE` — PolyForm Noncommercial 1.0.0.
+
+### Validazione e pubblicazione
+
+```powershell
+py tools/check_site.py
+py -m http.server 8765 --directory .
 ```
 
----
+Il sito è pubblicato su GitHub Pages alla radice del branch `main`:
+<https://marcoand75.github.io/marcoand75-llmwiki/>.
 
-## System Architecture: The JIT Pipeline
-The system operates on a **Just-In-Time (JIT)** architecture, keeping the database in an ultra-compressed "resting state".
+### Video
 
-1.  **Phase 1: Ingestion** – Raw documents (PDFs, Wikis) are parsed and chunked into logical units.
-2.  **Phase 2: Compression** – The **Encoder** protocol transcodes natural language into HDLF nodes for storage.
-3.  **Phase 3: Query** – Semantic search retrieves only relevant HDLF nodes, assembling a dense prompt for the LLM.
-4.  **Phase 4: JIT Expansion** – The **Decoder** protocol expands retrieved nodes into fluent, professional prose only when needed for a user response.
+- [LSC Protocol Demo](https://youtu.be/iMlAUREmSuc)
+- [HDLF Format Explanation](https://youtu.be/BSwk05wLl4g)
+- [Playlist LLM Wiki and LSC Protocol Videos](https://www.youtube.com/playlist?list=PLArWaH2M2OeJFDHHadBnkjkEMNTyX3FNL)
 
----
+### Contatti
 
-## Operational Guidelines
-
-### Semantic Deduplication
-LSC scales exponentially by using **Semantic Deduplication**. If a specific logical relation (e.g., a technical rule) appears across 100 different documents, it is stored as a **single HDLF node** with multiple verification hashes for traceability.
-
-### Risk Management: Preventing "Summarization Drift"
-Traditional AI summarization leads to **informational entropy**, where details are lost across iterations. LSC avoids this through **Structural Transcoding**, treating technical terms, numeric values, dates, and identifiers as **immutable constants** that must never be altered.
+- **Email:** <marcoand75@gmail.com>
+- **GitHub:** [marcoand75](https://github.com/marcoand75)
 
 ---
 
-## System Prompts
+## English
 
-The following files contain the detailed system prompts for implementing the LSC protocol:
+### Overview
 
-- **[ENCODE.md](ENCODE.md)**: Instructions for the Encoder to compress natural language into HDLF format.
-- **[DECODE.md](DECODE.md)**: Instructions for the Decoder to expand HDLF back into natural language.
+**LLM Semantic Compression (LSC)** is a protocol for increasing information density in knowledge bases and autonomous-agent memory systems. The protocol transforms natural language into **High Density Logical Format (HDLF)**, removing syntactic noise (articles, pronouns, filler) while preserving relations, entities, conditions, values and identifiers.
 
-## Repository Contents
+The architecture addresses the **Memory Wall** problem in traditional RAG systems: context windows that saturate quickly and inference costs that scale linearly with verbose text.
 
-- `README.md`: This overview document.
-- `ENCODE.md`: Encoder system prompt.
-- `DECODE.md`: Decoder system prompt.
-- `LICENSE`: MIT License.
-- `PDF/HDLF_Semantic_Engine_compressed_watermark.pdf`: Detailed technical specification document.
-- `IMAGES/`: Supporting images and diagrams.
+### Project indicators
 
-## Website
+The numbers below are **declared targets**, not universal guarantees: validate them with benchmarks on your specific corpus.
 
-For more information, interactive demos, and in-depth blog articles on the LSC protocol, HDLF format, and LLM Wiki architecture, visit the official website: [https://marcoand75-llmwiki.v6.rocks/](https://marcoand75-llmwiki.v6.rocks/)
+| Indicator | Target | Notes |
+| :--- | :--- | :--- |
+| Token savings | 60–65% | compared with unoptimized natural language |
+| Context capacity | ~3× | knowledge that can be injected within the same token limit |
+| Semantic integrity | zero-loss target | through structural transcoding, not lossy summarization |
+| Cloud calls | 0 | the protocol operates on local data; the prompts can be used with any backend |
 
-## Videos
+### JIT architecture
 
-Check out these video demonstrations and explanations:
+1. **Ingestion** — documents, PDFs, wikis and notes are normalized into logical units.
+2. **Compression** — the LSC encoder transcodes each unit into HDLF nodes for storage.
+3. **Query** — semantic search retrieves only relevant nodes and assembles them into a dense prompt.
+4. **JIT expansion** — the decoder expands nodes into professional prose only when a response is needed.
 
-- [Video 1: LSC Protocol Demo](https://youtu.be/iMlAUREmSuc)
-- [Video 2: HDLF Format Explanation](https://youtu.be/BSwk05wLl4g)
+### HDLF operators (summary)
 
-Full playlist: [LLM Wiki and LSC Protocol Videos](https://www.youtube.com/playlist?list=PLArWaH2M2OeJFDHHadBnkjkEMNTyX3FNL)
+| Operator | Meaning |
+| :--- | :--- |
+| `->` | causes / implies / produces |
+| `::` | defines / is |
+| `!=` | contrasts / exception |
+| `+` | combines / and |
+| `\|` | alternative / or |
+
+The full registry, including cardinality, integrity, nesting and rule priority, is on the [Protocol](https://marcoand75.github.io/marcoand75-llmwiki/protocollo.html) page and in [`docs/prompts/`](docs/prompts/).
+
+### System prompts
+
+- [`docs/prompts/encode.md`](docs/prompts/encode.md) — encoder: natural language → HDLF.
+- [`docs/prompts/decode.md`](docs/prompts/decode.md) — decoder: HDLF → prose or documentation.
+
+### Repository layout
+
+- `index.html`, `protocollo.html`, `prompt.html`, `risorse.html` — no-build bilingual site.
+- `docs/prompts/` — LSC system prompts.
+- `docs/specifications/` — PDF specifications.
+- `assets/` — design system, shared scripts, IT/EN dictionary and optimized images.
+- `tools/check_site.py` — static site validation.
+- `SITE_STANDARD.md` — standard for bilingual static sites.
+- `LICENSE` — PolyForm Noncommercial 1.0.0.
+
+### Validation and publishing
+
+```powershell
+py tools/check_site.py
+py -m http.server 8765 --directory .
+```
+
+The site is published on GitHub Pages from the root of the `main` branch:
+<https://marcoand75.github.io/marcoand75-llmwiki/>.
+
+### Videos
+
+- [LSC Protocol Demo](https://youtu.be/iMlAUREmSuc)
+- [HDLF Format Explanation](https://youtu.be/BSwk05wLl4g)
+- [LLM Wiki and LSC Protocol Videos playlist](https://www.youtube.com/playlist?list=PLArWaH2M2OeJFDHHadBnkjkEMNTyX3FNL)
+
+### Contact
+
+- **Email:** <marcoand75@gmail.com>
+- **GitHub:** [marcoand75](https://github.com/marcoand75)
 
 ---
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Get in Touch
-If you are interested in high-density knowledge management, autonomous agent memory, or reducing inference costs, let's connect:
-
-*   **Email:** marcoand75@gmail.com
-
-*I am currently testing a native integration of the LSC protocol within the **LLM Wiki** framework to create a "Crystalline Memory" state for persistent knowledge bases.*
+This project is licensed under the **PolyForm Noncommercial License 1.0.0**: use, study, modification and redistribution are permitted for personal, hobby, research, educational and governmental purposes; commercial use is excluded. See [LICENSE](LICENSE).

@@ -1,0 +1,12 @@
+{
+  "site": {
+    "name": "marcoand75-llmwiki",
+    "url": "https://marcoand75.github.io/marcoand75-llmwiki/"
+  },
+  "baseUrl": "https://marcoand75.github.io/marcoand75-llmwiki/",
+  "siteDir": ".",
+  "analytics": {
+    "gtm": null,
+    "ga4": "G-9D9PJL522K"
+  }
+}

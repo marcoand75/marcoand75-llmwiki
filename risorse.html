@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="it" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n-title="resources.title">Risorse e documentazione — LLM Wiki</title>
+  <meta name="description" data-i18n-description="resources.meta" content="Specifiche PDF, immagini ottimizzate, video di riferimento e struttura del repository per LSC e HDLF.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://marcoand75.github.io/marcoand75-llmwiki/risorse.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LLM Wiki &amp; LSC">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Risorse e documentazione — LLM Wiki">
+  <meta property="og:description" content="Specifiche PDF, immagini ottimizzate, video di riferimento e struttura del repository per LSC e HDLF.">
+  <meta property="og:url" content="https://marcoand75.github.io/marcoand75-llmwiki/risorse.html">
+  <meta property="og:image" content="https://marcoand75.github.io/marcoand75-llmwiki/assets/img/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pagina risorse del progetto LLM Wiki e LSC: specifiche, prompt, immagini e video.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Risorse e documentazione — LLM Wiki">
+  <meta name="twitter:description" content="Specifiche PDF, immagini ottimizzate, video di riferimento e struttura del repository per LSC e HDLF.">
+  <meta name="twitter:image" content="https://marcoand75.github.io/marcoand75-llmwiki/assets/img/og-cover.jpg">
+  <script src="assets/theme-init.js"></script>
+  <!-- Google Analytics 4 (G-9D9PJL522K) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9D9PJL522K"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9D9PJL522K', { anonymize_ip: true });
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/i18n.js" defer></script>
+  <script src="assets/site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Risorse e documentazione",
+    "url": "https://marcoand75.github.io/marcoand75-llmwiki/risorse.html",
+    "inLanguage": ["it", "en"],
+    "about": "LLM Wiki and LSC resources",
+    "author": { "@type": "Person", "name": "Marco Andreacchio", "url": "https://github.com/marcoand75" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="nav.skip">Vai al contenuto</a>
+  <header class="top" id="site-header">
+    <nav class="nav wrap" aria-label="Navigazione principale" data-i18n-attr="aria-label:nav.label">
+      <a href="index.html" class="brand" aria-label="LLM Wiki — home">
+        <span class="brand-mark" aria-hidden="true"><span class="dot"></span></span>
+        <span class="brand-name">LLM<span class="accent">Wiki</span></span>
+      </a>
+      <button id="menuToggle" class="menu-toggle" type="button" aria-controls="navLinks" aria-expanded="false" aria-label="Apri il menu" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span class="menu-label">Menu</span>
+      </button>
+      <div id="navLinks" class="nav-links">
+        <a href="https://marcoand75.github.io/" class="nav-link" data-i18n="nav.general">Sito generale</a>
+        <a href="index.html" class="nav-link" data-i18n="nav.home">Home</a>
+        <a href="protocollo.html" class="nav-link" data-i18n="nav.protocol">Protocollo</a>
+        <a href="prompt.html" class="nav-link" data-i18n="nav.prompts">Prompt</a>
+        <a href="risorse.html" class="nav-link active" aria-current="page" data-i18n="nav.resources">Risorse</a>
+        <a href="https://github.com/marcoand75/marcoand75-llmwiki" class="nav-link" target="_blank" rel="noopener noreferrer" data-i18n="nav.github">GitHub</a>
+      </div>
+      <div class="nav-actions">
+        <button id="langBtn" class="ctrl-btn lang-btn" type="button" hidden aria-label="Cambia lingua — switch language">
+          <span data-lang-code="it" class="is-current">IT</span><span class="lang-divider">/</span><span data-lang-code="en">EN</span>
+        </button>
+        <button id="themeBtn" class="ctrl-btn theme-btn" type="button" hidden>
+          <span class="theme-icon" aria-hidden="true"></span><span class="theme-text">Scuro</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content">
+    <section class="hero wrap reveal">
+      <div>
+        <h1><span class="it">Risorse e <span class="accent">documentazione</span></span><span class="en"><span class="accent">Resources</span> and documentation</span></h1>
+        <p class="lead"><span class="it">Tutte le fonti del progetto: specifiche PDF, prompt operativi, immagini ottimizzate, video e layout del repository.</span><span class="en">All project sources: PDF specifications, operational prompts, optimized images, videos and repository layout.</span></p>
+      </div>
+    </section>
+
+    <section class="wrap" id="pdf">
+      <div class="section-head reveal">
+        <div><h2><span class="it">Specifiche PDF</span><span class="en">PDF specifications</span></h2></div>
+        <p class="section-lead"><span class="it">I documenti originali restano nel repository come fonte di riferimento.</span><span class="en">The original documents remain in the repository as the reference source.</span></p>
+      </div>
+      <div class="link-grid reveal-stagger">
+        <a class="link-card" href="docs/specifications/blueprint-of-logic.pdf"><span>Blueprint of Logic <span class="it">· PDF</span><span class="en">· PDF</span></span><span>PDF</span></a>
+        <a class="link-card" href="docs/specifications/hdlf-semantic-engine.pdf"><span>HDLF Semantic Engine <span class="it">· PDF</span><span class="en">· PDF</span></span><span>PDF</span></a>
+        <a class="link-card" href="docs/specifications/lsc-semantic-architecture-italiano.pdf"><span>LSC Semantic Architecture <span class="it">· PDF italiano</span><span class="en">· Italian PDF</span></span><span>PDF</span></a>
+      </div>
+    </section>
+
+    <section class="wrap" id="prompt">
+      <div class="section-head reveal">
+        <div><h2><span class="it">Prompt operativi</span><span class="en">Operational prompts</span></h2></div>
+        <p class="section-lead"><span class="it">I file di sistema per encoder e decoder, utilizzabili direttamente dagli agenti LLM.</span><span class="en">System files for the encoder and decoder, ready to use by LLM agents.</span></p>
+      </div>
+      <div class="link-grid reveal-stagger">
+        <a class="link-card" href="docs/prompts/encode.md"><span><span class="it">Prompt encoder</span><span class="en">Encoder prompt</span></span><span>Markdown</span></a>
+        <a class="link-card" href="docs/prompts/decode.md"><span><span class="it">Prompt decoder</span><span class="en">Decoder prompt</span></span><span>Markdown</span></a>
+        <a class="link-card" href="prompt.html"><span><span class="it">Versione sintetica sul sito</span><span class="en">Site summary</span></span><span><span class="it">pagina</span><span class="en">page</span></span></a>
+      </div>
+    </section>
+
+    <section class="wrap" id="immagini">
+      <div class="section-head reveal">
+        <div><h2><span class="it">Immagini ottimizzate</span><span class="en">Optimized images</span></h2></div>
+        <p class="section-lead"><span class="it">File pronti per il sito, lato massimo 800 px e peso contenuto.</span><span class="en">Site-ready files, maximum side 800 px and contained weight.</span></p>
+      </div>
+      <div class="gallery reveal-stagger">
+        <figure class="shot">
+          <img class="is-zoomable" src="assets/img/lsc-paradigm-shift.jpg" alt="Diagramma che confronta l'approccio tradizionale ai database di testo con l'approccio LSC, che conserva logica simbolica in HDLF." width="800" height="447" loading="lazy" decoding="async">
+          <figcaption><span class="it">Il cambio di paradigma LSC.</span><span class="en">The LSC paradigm shift.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <img class="is-zoomable" src="assets/img/hdlf-high-density-logical-format.jpg" alt="Infografica del formato HDLF che mostra dati non strutturati trasformati in nodi logici densi e precisi." width="800" height="447" loading="lazy" decoding="async">
+          <figcaption><span class="it">HDLF e nodi logici.</span><span class="en">HDLF and logical nodes.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <img class="is-zoomable" src="assets/img/memory-wall-rag.jpg" alt="Infografica italiana sul Memory Wall dei sistemi RAG tradizionali, con context window satura e costi lineari." width="800" height="447" loading="lazy" decoding="async">
+          <figcaption><span class="it">Il Memory Wall nei sistemi RAG.</span><span class="en">The Memory Wall in RAG systems.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap" id="video">
+      <div class="section-head reveal">
+        <div><h2><span class="it">Video</span><span class="en">Videos</span></h2></div>
+        <p class="section-lead"><span class="it">Demo e spiegazioni sul protocollo LSC e sul formato HDLF.</span><span class="en">Demonstrations and explanations of the LSC protocol and the HDLF format.</span></p>
+      </div>
+      <div class="link-grid reveal-stagger">
+        <a class="link-card" href="https://youtu.be/iMlAUREmSuc" target="_blank" rel="noopener noreferrer"><span><span class="it">LSC Protocol Demo</span><span class="en">LSC Protocol Demo</span></span><span>YouTube</span></a>
+        <a class="link-card" href="https://youtu.be/BSwk05wLl4g" target="_blank" rel="noopener noreferrer"><span><span class="it">HDLF Format Explanation</span><span class="en">HDLF Format Explanation</span></span><span>YouTube</span></a>
+        <a class="link-card" href="https://www.youtube.com/playlist?list=PLArWaH2M2OeJFDHHadBnkjkEMNTyX3FNL" target="_blank" rel="noopener noreferrer"><span><span class="it">Playlist LLM Wiki e LSC</span><span class="en">LLM Wiki and LSC playlist</span></span><span>YouTube</span></a>
+      </div>
+    </section>
+
+    <section class="wrap" id="layout">
+      <div class="section-head reveal">
+        <div><h2><span class="it">Struttura del repository</span><span class="en">Repository layout</span></h2></div>
+        <p class="section-lead"><span class="it">Il sito statico vive alla radice; la documentazione resta in <code>docs/</code>.</span><span class="en">The static site lives at the root; documentation remains in <code>docs/</code>.</span></p>
+      </div>
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th><span class="it">Percorso</span><span class="en">Path</span></th><th><span class="it">Contenuto</span><span class="en">Content</span></th></tr></thead>
+          <tbody>
+            <tr><td><code>index.html</code></td><td><span class="it">Home del sito bilingue</span><span class="en">Bilingual site home</span></td></tr>
+            <tr><td><code>protocollo.html</code></td><td><span class="it">Specifiche LSC/HDLF</span><span class="en">LSC/HDLF specification</span></td></tr>
+            <tr><td><code>prompt.html</code></td><td><span class="it">Prompt encoder e decoder</span><span class="en">Encoder and decoder prompts</span></td></tr>
+            <tr><td><code>risorse.html</code></td><td><span class="it">Risorse, video e layout</span><span class="en">Resources, videos and layout</span></td></tr>
+            <tr><td><code>docs/prompts/</code></td><td><span class="it">System prompt in Markdown</span><span class="en">System prompts in Markdown</span></td></tr>
+            <tr><td><code>docs/specifications/</code></td><td><span class="it">Specifiche PDF</span><span class="en">PDF specifications</span></td></tr>
+            <tr><td><code>assets/</code></td><td><span class="it">CSS, JS, dizionario IT/EN, favicon e immagini</span><span class="en">CSS, JS, IT/EN dictionary, favicon and images</span></td></tr>
+            <tr><td><code>tools/check_site.py</code></td><td><span class="it">Validazione statica del sito</span><span class="en">Static site validation</span></td></tr>
+            <tr><td><code>README.md</code></td><td><span class="it">Documentazione del progetto in due lingue</span><span class="en">Bilingual project documentation</span></td></tr>
+            <tr><td><code>LICENSE</code></td><td><span class="it">PolyForm Noncommercial 1.0.0</span><span class="en">PolyForm Noncommercial 1.0.0</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note" style="margin-top:18px"><span class="it">Il sito segue <a href="SITE_STANDARD.md">SITE_STANDARD.md</a>: nessun build, file sorgente pubblicati direttamente e verifica con <code>py tools/check_site.py</code>.</span><span class="en">The site follows <a href="SITE_STANDARD.md">SITE_STANDARD.md</a>: no build step, published source files only, and validation with <code>py tools/check_site.py</code>.</span></div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="row">
+        <span><span class="it">Autore</span><span class="en">Author</span>: <strong>Marco Andreacchio</strong> · <a href="https://github.com/marcoand75" target="_blank" rel="noopener noreferrer">marcoand75</a></span>
+        <a href="https://marcoand75.github.io/" class="footer-general" data-i18n="footer.general">← Torna al sito generale</a>
+      </div>
+      <div class="row footer-meta">
+        <span data-i18n="footer.note">Sito statico bilingue. Analytics GA4 con IP anonimizzato.</span>
+        <a href="https://github.com/marcoand75/marcoand75-llmwiki" data-i18n="footer.repo">Repository</a>
+        <a href="LICENSE" data-i18n="footer.license">Licenza</a>
+        <span><span data-i18n="footer.updated">Aggiornato il</span> <time datetime="2026-12-04">4 December 2026</time></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

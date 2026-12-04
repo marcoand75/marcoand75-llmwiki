@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="it" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n-title="home.title">LLM Wiki &amp; LSC — protocollo di compressione semantica HDLF</title>
+  <meta name="description" data-i18n-description="home.meta" content="LLM Semantic Compression (LSC) e formato HDLF: trascodifica densa del linguaggio naturale per knowledge base e memoria di agenti. Sito bilingue IT/EN.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://marcoand75.github.io/marcoand75-llmwiki/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LLM Wiki &amp; LSC">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="LLM Wiki &amp; LSC — protocollo di compressione semantica HDLF">
+  <meta property="og:description" content="LLM Semantic Compression (LSC) e formato HDLF: trascodifica densa del linguaggio naturale per knowledge base e memoria di agenti. Sito bilingue IT/EN.">
+  <meta property="og:url" content="https://marcoand75.github.io/marcoand75-llmwiki/">
+  <meta property="og:image" content="https://marcoand75.github.io/marcoand75-llmwiki/assets/img/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Copertina del progetto LLM Wiki e LSC: trascodifica del linguaggio naturale in nodi logici HDLF.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LLM Wiki &amp; LSC — protocollo di compressione semantica HDLF">
+  <meta name="twitter:description" content="LLM Semantic Compression (LSC) e formato HDLF: trascodifica densa del linguaggio naturale per knowledge base e memoria di agenti.">
+  <meta name="twitter:image" content="https://marcoand75.github.io/marcoand75-llmwiki/assets/img/og-cover.jpg">
+  <script src="assets/theme-init.js"></script>
+  <!-- Google Analytics 4 (G-9D9PJL522K) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9D9PJL522K"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9D9PJL522K', { anonymize_ip: true });
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/i18n.js" defer></script>
+  <script src="assets/site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Marco Andreacchio",
+    "url": "https://github.com/marcoand75",
+    "sameAs": [
+      "https://github.com/marcoand75/marcoand75-llmwiki",
+      "https://marcoand75.github.io/marcoand75-llmwiki/"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="nav.skip">Vai al contenuto</a>
+  <header class="top" id="site-header">
+    <nav class="nav wrap" aria-label="Navigazione principale" data-i18n-attr="aria-label:nav.label">
+      <a href="index.html" class="brand" aria-label="LLM Wiki — home">
+        <span class="brand-mark" aria-hidden="true"><span class="dot"></span></span>
+        <span class="brand-name">LLM<span class="accent">Wiki</span></span>
+      </a>
+      <button id="menuToggle" class="menu-toggle" type="button" aria-controls="navLinks" aria-expanded="false" aria-label="Apri il menu" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span class="menu-label">Menu</span>
+      </button>
+      <div id="navLinks" class="nav-links">
+        <a href="https://marcoand75.github.io/" class="nav-link" data-i18n="nav.general">Sito generale</a>
+        <a href="index.html" class="nav-link active" aria-current="page" data-i18n="nav.home">Home</a>
+        <a href="protocollo.html" class="nav-link" data-i18n="nav.protocol">Protocollo</a>
+        <a href="prompt.html" class="nav-link" data-i18n="nav.prompts">Prompt</a>
+        <a href="risorse.html" class="nav-link" data-i18n="nav.resources">Risorse</a>
+        <a href="https://github.com/marcoand75/marcoand75-llmwiki" class="nav-link" target="_blank" rel="noopener noreferrer" data-i18n="nav.github">GitHub</a>
+      </div>
+      <div class="nav-actions">
+        <button id="langBtn" class="ctrl-btn lang-btn" type="button" hidden aria-label="Cambia lingua — switch language">
+          <span data-lang-code="it" class="is-current">IT</span><span class="lang-divider">/</span><span data-lang-code="en">EN</span>
+        </button>
+        <button id="themeBtn" class="ctrl-btn theme-btn" type="button" hidden>
+          <span class="theme-icon" aria-hidden="true"></span><span class="theme-text">Scuro</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content">
+    <section class="hero wrap reveal" id="top">
+      <div>
+        <h1><span class="it">LLM Wiki &amp; <span class="accent">LSC</span></span><span class="en">LLM Wiki &amp; <span class="accent">LSC</span></span></h1>
+        <p class="lead">
+          <span class="it"><strong>Compressione semantica per knowledge base e agenti:</strong> il protocollo LSC trascodifica il linguaggio naturale in HDLF, nodi logici densi che riducono rumore sintattico e costi di inference.</span>
+          <span class="en"><strong>Semantic compression for knowledge bases and agents:</strong> the LSC protocol transcodes natural language into HDLF, dense logical nodes that cut syntactic noise and inference costs.</span>
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="protocollo.html"><span class="it">Protocollo</span><span class="en">Protocol</span></a>
+          <a class="btn ghost" href="risorse.html"><span class="it">Risorse</span><span class="en">Resources</span></a>
+        </div>
+        <div class="badges">
+          <span class="badge"><b>HDLF</b> <span class="it">formato logico denso</span><span class="en">dense logical format</span></span>
+          <span class="badge"><b>JIT</b> <span class="it">espansione all'occorrenza</span><span class="en">expand on demand</span></span>
+          <span class="badge"><b>IT/EN</b> <span class="it">sito bilingue</span><span class="en">bilingual site</span></span>
+          <span class="badge"><b>PolyForm</b> <span class="it">non commerciale</span><span class="en">noncommercial</span></span>
+        </div>
+      </div>
+      <div class="hero-face-wrap reveal" style="transition-delay:.15s">
+        <div class="hero-face-frame">
+          <img class="is-zoomable" src="assets/img/lsc-paradigm-shift.jpg" alt="Diagramma che confronta l'approccio tradizionale ai database di testo con l'approccio LSC, che conserva logica simbolica in HDLF." width="800" height="447" loading="eager" decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="problema">
+      <div class="section-head reveal">
+        <div><h2><span class="it">Il problema: Memory Wall</span><span class="en">The problem: Memory Wall</span></h2></div>
+        <p class="section-lead"><span class="it">Nei sistemi RAG tradizionali, il testo naturale satura rapidamente la context window e moltiplica i token di inference. LSC sostituisce la prosa verbale con un formato logico compatto e stabile.</span><span class="en">In traditional RAG systems, natural language quickly saturates the context window and multiplies inference tokens. LSC replaces verbose prose with a compact, stable logical format.</span></p>
+      </div>
+      <div class="prose-grid">
+        <div class="reveal">
+          <div class="prose">
+            <p><span class="it">Gli articoli, i pronomi e le formule di cortesia non aggiungono relazioni logiche a un knowledge base. LSC li rimuove e conserva entità, condizioni, valori, costanti e azioni.</span><span class="en">Articles, pronouns and pleasantries do not add logical relations to a knowledge base. LSC removes them and preserves entities, conditions, values, constants and actions.</span></p>
+            <p><span class="it">Il risultato è un database in stato di riposo ultra-compresso: i token vengono consumati solo quando i nodi vengono espansi per rispondere a una query.</span><span class="en">The result is an ultra-compressed resting database: tokens are consumed only when nodes are expanded to answer a query.</span></p>
+          </div>
+          <div class="callout-grid" style="grid-template-columns:1fr;margin-top:18px">
+            <div class="callout reveal">
+              <h3><span class="it">Target, non garanzia</span><span class="en">Target, not a guarantee</span></h3>
+              <p><span class="it">Le percentuali di compressione variano per corpus, lingua e densità di dati. Il sito riporta i target di progetto: validare con benchmark sul proprio dataset.</span><span class="en">Compression ratios vary by corpus, language and data density. This site lists project targets: validate them with benchmarks on your dataset.</span></p>
+            </div>
+          </div>
+        </div>
+        <figure class="shot reveal" style="margin:0">
+          <img class="is-zoomable" src="assets/img/memory-wall-rag.jpg" alt="Infografica italiana che mostra come testo naturale, convenevoli e sintassi complessa saturino la context window di un sistema RAG." width="800" height="447" loading="lazy" decoding="async">
+          <figcaption><span class="it">Il Memory Wall nei sistemi RAG tradizionali: saturazione, costi lineari e rumore cognitivo.</span><span class="en">The Memory Wall in traditional RAG systems: saturation, linear costs and cognitive noise.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap" id="architettura">
+      <div class="section-head reveal">
+        <div><h2><span class="it">Architettura JIT</span><span class="en">JIT architecture</span></h2></div>
+        <p class="section-lead"><span class="it">Quattro fasi: ingestione, compressione, query ed espansione just-in-time. Il database resta compatto finché non serve una risposta leggibile.</span><span class="en">Four phases: ingestion, compression, query and just-in-time expansion. The database stays compact until a readable answer is needed.</span></p>
+      </div>
+      <div class="process reveal">
+        <div class="process-step">
+          <div class="step-body">
+            <h3><span class="it">Ingestion</span><span class="en">Ingestion</span></h3>
+            <p><span class="it">Documenti, PDF, wiki e note vengono normalizzati in unità logiche prima della trascodifica.</span><span class="en">Documents, PDFs, wikis and notes are normalized into logical units before transcoding.</span></p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-body">
+            <h3><span class="it">Compression</span><span class="en">Compression</span></h3>
+            <p><span class="it">L'encoder LSC converte ogni unità in nodi HDLF con operatori logici, domini e costanti immutabili.</span><span class="en">The LSC encoder converts each unit into HDLF nodes with logical operators, domains and immutable constants.</span></p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-body">
+            <h3><span class="it">Query</span><span class="en">Query</span></h3>
+            <p><span class="it">La ricerca semantica recupera solo i nodi pertinenti e li assembla in un prompt denso.</span><span class="en">Semantic search retrieves only relevant nodes and assembles them into a dense prompt.</span></p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-body">
+            <h3><span class="it">JIT Expansion</span><span class="en">JIT expansion</span></h3>
+            <p><span class="it">Il decoder espande i nodi in prosa professionale solo quando la risposta lo richiede.</span><span class="en">The decoder expands nodes into professional prose only when the response requires it.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="hdlf">
+      <div class="section-head reveal">
+        <div><h2><span class="it">HDLF in sintesi</span><span class="en">HDLF at a glance</span></h2></div>
+        <p class="section-lead"><span class="it">Ogni riga esprime una relazione logica. Gli operatori hanno significati fissi; i valori numerici e gli identificativi restano immutabili.</span><span class="en">Each line expresses one logical relation. Operators have fixed meanings; numeric values and identifiers remain immutable.</span></p>
+      </div>
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th><span class="it">Operatore</span><span class="en">Operator</span></th><th><span class="it">Significato</span><span class="en">Meaning</span></th><th><span class="it">Esempio</span><span class="en">Example</span></th></tr></thead>
+          <tbody>
+            <tr><td><code>-&gt;</code></td><td><span class="it">causa / implica / produce</span><span class="en">causes / implies / produces</span></td><td><code>[SERVER: offline] -&gt; [ERROR: 404]</code></td></tr>
+            <tr><td><code>::</code></td><td><span class="it">definisce / è</span><span class="en">defines / is</span></td><td><code>[LSC] :: [COMPRESSION: semantic]</code></td></tr>
+            <tr><td><code>!=</code></td><td><span class="it">contrasto / eccezione</span><span class="en">contrast / exception</span></td><td><code>[HDLF] != [SUMMARY: lossy]</code></td></tr>
+            <tr><td><code>+</code></td><td><span class="it">combina / e</span><span class="en">combines / and</span></td><td><code>[SPEED: +40%] + [COST: -60%]</code></td></tr>
+            <tr><td><code>|</code></td><td><span class="it">alternativa / oppure</span><span class="en">alternative / or</span></td><td><code>[MODE: RAG] | [MODE: JIT]</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note ok" style="margin-top:18px"><span class="it">Specifiche complete: operatori, cardinalità, integrità, nesting e priorità delle regole sono nella pagina <a href="protocollo.html">Protocollo</a>.</span><span class="en">Full specification: operators, cardinality, integrity, nesting and rule priority are on the <a href="protocollo.html">Protocol</a> page.</span></div>
+    </section>
+
+    <section class="wrap" id="metriche">
+      <div class="section-head reveal">
+        <div><h2><span class="it">Dati di progetto</span><span class="en">Project data</span></h2></div>
+        <p class="section-lead"><span class="it">Valori verificabili sul repository e target dichiarati. Le percentuali di risparmio token non sono garanzie universali.</span><span class="en">Values verifiable in the repository and declared targets. Token savings are not universal guarantees.</span></p>
+      </div>
+      <div class="stats-row reveal">
+        <div class="stat"><b data-stat="4">4</b><span><span class="it">fasi JIT</span><span class="en">JIT phases</span></span></div>
+        <div class="stat"><b data-stat="2">2</b><span><span class="it">system prompt</span><span class="en">system prompts</span></span></div>
+        <div class="stat"><b data-stat="3">3</b><span><span class="it">specifiche PDF</span><span class="en">PDF specifications</span></span></div>
+        <div class="stat"><b data-stat="2">2</b><span><span class="it">lingue</span><span class="en">languages</span></span></div>
+      </div>
+      <div class="kpis reveal" style="margin-top:18px">
+        <div class="kpi accent"><span><span class="it">Token savings target</span><span class="en">Token savings target</span></span><b>60–65%</b></div>
+        <div class="kpi"><span><span class="it">Context capacity target</span><span class="en">Context capacity target</span></span><b>~3×</b></div>
+        <div class="kpi ok"><span><span class="it">Semantic integrity</span><span class="en">Semantic integrity</span></span><b><span class="it">zero-loss target</span><span class="en">zero-loss target</span></b></div>
+        <div class="kpi"><span><span class="it">Cloud calls</span><span class="en">Cloud calls</span></span><b>0</b></div>
+      </div>
+    </section>
+
+    <section class="wrap" id="galleria">
+      <div class="section-head reveal">
+        <div><h2><span class="it">Infografiche</span><span class="en">Infographics</span></h2></div>
+        <p class="section-lead"><span class="it">Le tre immagini del progetto, ottimizzate per il sito e navigabili con la lightbox.</span><span class="en">The three project images, optimized for the site and browsable with the lightbox.</span></p>
+      </div>
+      <div class="gallery reveal-stagger">
+        <figure class="shot">
+          <img class="is-zoomable" src="assets/img/lsc-paradigm-shift.jpg" alt="Diagramma che confronta l'approccio tradizionale ai database di testo con l'approccio LSC, che conserva logica simbolica in HDLF." width="800" height="447" loading="lazy" decoding="async">
+          <figcaption><span class="it">Il cambio di paradigma LSC: da testo umano a logica simbolica per agenti.</span><span class="en">The LSC paradigm shift: from human text to symbolic logic for agents.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <img class="is-zoomable" src="assets/img/hdlf-high-density-logical-format.jpg" alt="Infografica del formato HDLF che mostra dati non strutturati trasformati in nodi logici densi e precisi." width="800" height="447" loading="lazy" decoding="async">
+          <figcaption><span class="it">HDLF: da payload verbosi a nodi logici, domini e costanti.</span><span class="en">HDLF: from verbose payloads to logical nodes, domains and constants.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <img class="is-zoomable" src="assets/img/memory-wall-rag.jpg" alt="Infografica italiana sul Memory Wall dei sistemi RAG tradizionali, con context window satura e costi lineari." width="800" height="447" loading="lazy" decoding="async">
+          <figcaption><span class="it">Il Memory Wall nei sistemi RAG e la motivazione del protocollo LSC.</span><span class="en">The Memory Wall in RAG systems and the motivation for the LSC protocol.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="row">
+        <span><span class="it">Autore</span><span class="en">Author</span>: <strong>Marco Andreacchio</strong> · <a href="https://github.com/marcoand75" target="_blank" rel="noopener noreferrer">marcoand75</a></span>
+        <a href="https://marcoand75.github.io/" class="footer-general" data-i18n="footer.general">← Torna al sito generale</a>
+      </div>
+      <div class="row footer-meta">
+        <span data-i18n="footer.note">Sito statico bilingue. Analytics GA4 con IP anonimizzato.</span>
+        <a href="https://github.com/marcoand75/marcoand75-llmwiki" data-i18n="footer.repo">Repository</a>
+        <a href="LICENSE" data-i18n="footer.license">Licenza</a>
+        <span><span data-i18n="footer.updated">Aggiornato il</span> <time datetime="2026-12-04">4 December 2026</time></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

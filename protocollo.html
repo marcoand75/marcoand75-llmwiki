@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="it" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n-title="protocol.title">Protocollo LSC e formato HDLF — LLM Wiki</title>
+  <meta name="description" data-i18n-description="protocol.meta" content="Specifiche del protocollo LSC: operatori logici, struttura dei nodi HDLF, pipeline JIT e deduplicazione semantica.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://marcoand75.github.io/marcoand75-llmwiki/protocollo.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LLM Wiki &amp; LSC">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Protocollo LSC e formato HDLF — LLM Wiki">
+  <meta property="og:description" content="Specifiche del protocollo LSC: operatori logici, struttura dei nodi HDLF, pipeline JIT e deduplicazione semantica.">
+  <meta property="og:url" content="https://marcoand75.github.io/marcoand75-llmwiki/protocollo.html">
+  <meta property="og:image" content="https://marcoand75.github.io/marcoand75-llmwiki/assets/img/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pagina del protocollo LSC e formato HDLF per la compressione semantica delle knowledge base.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Protocollo LSC e formato HDLF — LLM Wiki">
+  <meta name="twitter:description" content="Specifiche del protocollo LSC: operatori logici, struttura dei nodi HDLF, pipeline JIT e deduplicazione semantica.">
+  <meta name="twitter:image" content="https://marcoand75.github.io/marcoand75-llmwiki/assets/img/og-cover.jpg">
+  <script src="assets/theme-init.js"></script>
+  <!-- Google Analytics 4 (G-9D9PJL522K) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9D9PJL522K"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9D9PJL522K', { anonymize_ip: true });
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/i18n.js" defer></script>
+  <script src="assets/site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Protocollo LSC e formato HDLF",
+    "url": "https://marcoand75.github.io/marcoand75-llmwiki/protocollo.html",
+    "inLanguage": ["it", "en"],
+    "about": "LLM Semantic Compression and HDLF",
+    "author": { "@type": "Person", "name": "Marco Andreacchio", "url": "https://github.com/marcoand75" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="nav.skip">Vai al contenuto</a>
+  <header class="top" id="site-header">
+    <nav class="nav wrap" aria-label="Navigazione principale" data-i18n-attr="aria-label:nav.label">
+      <a href="index.html" class="brand" aria-label="LLM Wiki — home">
+        <span class="brand-mark" aria-hidden="true"><span class="dot"></span></span>
+        <span class="brand-name">LLM<span class="accent">Wiki</span></span>
+      </a>
+      <button id="menuToggle" class="menu-toggle" type="button" aria-controls="navLinks" aria-expanded="false" aria-label="Apri il menu" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span class="menu-label">Menu</span>
+      </button>
+      <div id="navLinks" class="nav-links">
+        <a href="https://marcoand75.github.io/" class="nav-link" data-i18n="nav.general">Sito generale</a>
+        <a href="index.html" class="nav-link" data-i18n="nav.home">Home</a>
+        <a href="protocollo.html" class="nav-link active" aria-current="page" data-i18n="nav.protocol">Protocollo</a>
+        <a href="prompt.html" class="nav-link" data-i18n="nav.prompts">Prompt</a>
+        <a href="risorse.html" class="nav-link" data-i18n="nav.resources">Risorse</a>
+        <a href="https://github.com/marcoand75/marcoand75-llmwiki" class="nav-link" target="_blank" rel="noopener noreferrer" data-i18n="nav.github">GitHub</a>
+      </div>
+      <div class="nav-actions">
+        <button id="langBtn" class="ctrl-btn lang-btn" type="button" hidden aria-label="Cambia lingua — switch language">
+          <span data-lang-code="it" class="is-current">IT</span><span class="lang-divider">/</span><span data-lang-code="en">EN</span>
+        </button>
+        <button id="themeBtn" class="ctrl-btn theme-btn" type="button" hidden>
+          <span class="theme-icon" aria-hidden="true"></span><span class="theme-text">Scuro</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content">
+    <section class="hero wrap reveal">
+      <div>
+        <h1><span class="it">Protocollo <span class="accent">LSC</span> e HDLF</span><span class="en"><span class="accent">LSC</span> protocol and HDLF</span></h1>
+        <p class="lead"><span class="it">Specifiche operative del protocollo di compressione semantica: operatori logici, struttura a nodi, integrità dei dati e pipeline JIT.</span><span class="en">Operational specification of the semantic compression protocol: logical operators, node structure, data integrity and the JIT pipeline.</span></p>
+        <div class="cta">
+          <a class="btn primary" href="prompt.html"><span class="it">System prompt</span><span class="en">System prompts</span></a>
+          <a class="btn ghost" href="risorse.html"><span class="it">Documentazione</span><span class="en">Documentation</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="principi">
+      <div class="section-head reveal">
+        <div><h2><span class="it">Principi</span><span class="en">Principles</span></h2></div>
+        <p class="section-lead"><span class="it">LSC è un trascodaggio strutturale, non una sintesi lossy: i termini tecnici, i valori numerici, le date e gli identificativi restano costanti.</span><span class="en">LSC is structural transcoding, not lossy summarization: technical terms, numeric values, dates and identifiers remain constants.</span></p>
+      </div>
+      <div class="grid g3 reveal-stagger">
+        <article class="card">
+          <h3><span class="it">Nodi logici</span><span class="en">Logical nodes</span></h3>
+          <p><span class="it">Ogni riga HDLF esprime una sola relazione tra entità, attributi, condizioni e azioni.</span><span class="en">Each HDLF line expresses a single relation among entities, attributes, conditions and actions.</span></p>
+          <div class="chips"><span class="chip">HDLF</span><span class="chip">logic</span></div>
+        </article>
+        <article class="card">
+          <h3><span class="it">Costanti immutabili</span><span class="en">Immutable constants</span></h3>
+          <p><span class="it">I valori marcati con <code>=!</code> non vengono mai arrotondati, riformattati o inferiti durante la decodifica.</span><span class="en">Values marked with <code>=!</code> are never rounded, reformatted or inferred during decoding.</span></p>
+          <div class="chips"><span class="chip">integrity</span></div>
+        </article>
+        <article class="card">
+          <h3><span class="it">Espansione JIT</span><span class="en">JIT expansion</span></h3>
+          <p><span class="it">La prosa naturale viene ricostruita solo al momento della risposta, riducendo il costo della context window.</span><span class="en">Natural-language prose is reconstructed only at response time, reducing context-window cost.</span></p>
+          <div class="chips"><span class="chip">JIT</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="operatori">
+      <div class="section-head reveal">
+        <div><h2><span class="it">Registro operatori</span><span class="en">Operator registry</span></h2></div>
+        <p class="section-lead"><span class="it">Gli operatori hanno significati fissi. In caso di conflitto, la priorità delle regole prevale sulla scelta intuitiva dell'operatore.</span><span class="en">Operators have fixed meanings. When rules conflict, rule priority overrides intuitive operator choice.</span></p>
+      </div>
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th><span class="it">Categoria</span><span class="en">Category</span></th><th><span class="it">Operatore</span><span class="en">Operator</span></th><th><span class="it">Significato</span><span class="en">Meaning</span></th></tr></thead>
+          <tbody>
+            <tr><td rowspan="4"><span class="it">Causale / relazionale</span><span class="en">Causal / relational</span></td><td><code>-&gt;</code></td><td><span class="it">causa / implica / produce</span><span class="en">causes / implies / produces</span></td></tr>
+            <tr><td><code>=&gt;</code></td><td><span class="it">richiede / dipendenza obbligatoria</span><span class="en">requires / hard dependency</span></td></tr>
+            <tr><td><code>~&gt;</code></td><td><span class="it">attiva / porta a evento successivo</span><span class="en">triggers / eventual outcome</span></td></tr>
+            <tr><td><code>&lt;-&gt;</code></td><td><span class="it">bidirezionale / reciproco</span><span class="en">bidirectional / mutual</span></td></tr>
+            <tr><td rowspan="4"><span class="it">Strutturale</span><span class="en">Structural</span></td><td><code>::</code></td><td><span class="it">definisce / è</span><span class="en">defines / is</span></td></tr>
+            <tr><td><code>:=</code></td><td><span class="it">assegnato a / configurato come</span><span class="en">assigned as / configured as</span></td></tr>
+            <tr><td><code>&lt;&gt;</code></td><td><span class="it">contiene / avvolge</span><span class="en">contains / wraps</span></td></tr>
+            <tr><td><code>@</code></td><td><span class="it">localizzato in / limitato a</span><span class="en">located at / scoped to</span></td></tr>
+            <tr><td rowspan="4"><span class="it">Logico</span><span class="en">Logical</span></td><td><code>!=</code></td><td><span class="it">contrasto / differenza</span><span class="en">contrast / difference</span></td></tr>
+            <tr><td><code>?-&gt;</code></td><td><span class="it">se allora / condizionale</span><span class="en">if then / conditional</span></td></tr>
+            <tr><td><code>!-&gt;</code></td><td><span class="it">obbligo / regola non condizionale</span><span class="en">mandatory / unconditional rule</span></td></tr>
+            <tr><td><code>~</code></td><td><span class="it">negazione / divieto</span><span class="en">negation / forbidden</span></td></tr>
+            <tr><td rowspan="4"><span class="it">Combinatori</span><span class="en">Combinators</span></td><td><code>+</code></td><td><span class="it">aggiunge / combina</span><span class="en">adds / combines</span></td></tr>
+            <tr><td><code>|</code></td><td><span class="it">alternativa / oppure</span><span class="en">alternative / or</span></td></tr>
+            <tr><td><code>&amp;</code></td><td><span class="it">concorrente / parallelo</span><span class="en">concurrent / parallel</span></td></tr>
+            <tr><td><code>...</code></td><td><span class="it">la sequenza prosegue</span><span class="en">sequence continues</span></td></tr>
+            <tr><td rowspan="4"><span class="it">Cardinalità</span><span class="en">Cardinality</span></td><td><code>[1]</code></td><td><span class="it">esattamente uno</span><span class="en">exactly one</span></td></tr>
+            <tr><td><code>[N]</code></td><td><span class="it">molti / multipli</span><span class="en">many / multiple</span></td></tr>
+            <tr><td><code>[?]</code></td><td><span class="it">opzionale</span><span class="en">optional</span></td></tr>
+            <tr><td><code>[1+]</code></td><td><span class="it">uno o più</span><span class="en">one or more</span></td></tr>
+            <tr><td rowspan="3"><span class="it">Integrità</span><span class="en">Integrity</span></td><td><code>=!</code></td><td><span class="it">costante immutabile</span><span class="en">immutable constant</span></td></tr>
+            <tr><td><code>==</code></td><td><span class="it">alias canonico</span><span class="en">canonical alias</span></td></tr>
+            <tr><td><code>%%</code></td><td><span class="it">blocco verbatim</span><span class="en">verbatim block</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wrap" id="nodi">
+      <div class="section-head reveal">
+        <div><h2><span class="it">Struttura dei nodi</span><span class="en">Node structure</span></h2></div>
+        <p class="section-lead"><span class="it">I domini raggruppano entità e regole. Un'unica relazione logica per riga; indentazione di due spazi per ogni livello.</span><span class="en">Domains group entities and rules. One logical relation per line; two-space indentation per nesting level.</span></p>
+      </div>
+      <div class="prose-grid">
+        <pre class="reveal" aria-label="Esempio di struttura HDLF"><span class="it">[DOMAIN: AUTH]
+[ENTITY: token] :: [TYPE: jwt]
+  [ATTR: expiry] := [=! 3600]
+  [COND: missing] ?-&gt; [STATUS: 401]
+  [CONSTRAINT: unvalidated] !-&gt; [ACTION: reject]
+[SET: RAG | JIT | DENSE]</span><span class="en">[DOMAIN: AUTH]
+[ENTITY: token] :: [TYPE: jwt]
+  [ATTR: expiry] := [=! 3600]
+  [COND: missing] ?-&gt; [STATUS: 401]
+  [CONSTRAINT: unvalidated] !-&gt; [ACTION: reject]
+[SET: RAG | JIT | DENSE]</span></pre>
+        <div class="reveal">
+          <div class="area">
+            <h3><span class="it">Alias canonici</span><span class="en">Canonical aliases</span></h3>
+            <p class="prose"><span class="it">Se il sorgente usa più termini per la stessa entità, il primo incontro dichiara l'alias e il resto del blocco usa solo la forma canonica.</span><span class="en">When the source uses several terms for the same entity, the first occurrence declares the alias and the rest of the block uses only the canonical form.</span></p>
+          </div>
+          <div class="area">
+            <h3><span class="it">Blocco verbatim</span><span class="en">Verbatim block</span></h3>
+            <p class="prose"><span class="it">Codice, pattern e sintassi letterali restano dentro <code>%%</code> senza parafrasi. La lingua nota, quando c'è, è dichiarata con <code>[LANG: x]</code>.</span><span class="en">Code, patterns and literal syntax remain inside <code>%%</code> without paraphrasing. The language, when known, is declared with <code>[LANG: x]</code>.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="dedup">
+      <div class="section-head reveal">
+        <div><h2><span class="it">Deduplicazione semantica</span><span class="en">Semantic deduplication</span></h2></div>
+        <p class="section-lead"><span class="it">Una relazione logica ricorrente in cento documenti viene conservata una sola volta, con hash di verifica per la tracciabilità.</span><span class="en">A logical relation repeated across one hundred documents is stored once, with verification hashes for traceability.</span></p>
+      </div>
+      <div class="callout-grid reveal-stagger">
+        <div class="callout">
+          <h3><span class="it">Single source of truth</span><span class="en">Single source of truth</span></h3>
+          <p><span class="it">Le regole tecniche condivise non vengono ricopiate in ogni sezione: i nodi restano canonici e referenziati.</span><span class="en">Shared technical rules are not copied into every section: nodes remain canonical and referenced.</span></p>
+        </div>
+        <div class="callout">
+          <h3><span class="it">Traceability</span><span class="en">Traceability</span></h3>
+          <p><span class="it">Gli hash di verifica collegano il nodo deduplicato alle fonti originali senza duplicare il contenuto logico.</span><span class="en">Verification hashes link the deduplicated node to its original sources without duplicating the logical content.</span></p>
+        </div>
+        <div class="callout">
+          <h3><span class="it">Risk control</span><span class="en">Risk control</span></h3>
+          <p><span class="it">Il trascodaggio strutturale previene la deriva da sommari: la decodifica non può alterare costanti e fatti numerici.</span><span class="en">Structural transcoding prevents summarization drift: decoding cannot alter constants and numeric facts.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="regole">
+      <div class="section-head reveal">
+        <div><h2><span class="it">Priorità delle regole</span><span class="en">Rule priority</span></h2></div>
+        <p class="section-lead"><span class="it">Quando due regole entrano in conflitto, vince la più alta. Numeri e integrità hanno precedenza sulla compressione.</span><span class="en">When two rules conflict, the higher rule wins. Numbers and integrity take precedence over compression.</span></p>
+      </div>
+      <div class="process reveal">
+        <div class="process-step"><div class="step-body"><h3><span class="it">Encoder</span><span class="en">Encoder</span></h3><p><span class="it">Ordine decrescente: <code>R04 &gt; R07 &gt; R09 &gt; R10 &gt; R08 &gt; R03 &gt; R05 &gt; R06 &gt; R02 &gt; R01</code>.</span><span class="en">Descending order: <code>R04 &gt; R07 &gt; R09 &gt; R10 &gt; R08 &gt; R03 &gt; R05 &gt; R06 &gt; R02 &gt; R01</code>.</span></p></div></div>
+        <div class="process-step"><div class="step-body"><h3><span class="it">Decoder</span><span class="en">Decoder</span></h3><p><span class="it">Ordine decrescente: <code>D03 &gt; D06 &gt; D07 &gt; D08 &gt; D05 &gt; D02 &gt; D04 &gt; D09 &gt; D10 &gt; D11 &gt; D01</code>.</span><span class="en">Descending order: <code>D03 &gt; D06 &gt; D07 &gt; D08 &gt; D05 &gt; D02 &gt; D04 &gt; D09 &gt; D10 &gt; D11 &gt; D01</code>.</span></p></div></div>
+      </div>
+      <div class="note"><span class="it">I prompt completi sono nella pagina <a href="prompt.html">System prompt</a> e nei file <a href="docs/prompts/encode.md">encode.md</a> e <a href="docs/prompts/decode.md">decode.md</a>.</span><span class="en">Full prompts are on the <a href="prompt.html">System prompts</a> page and in the files <a href="docs/prompts/encode.md">encode.md</a> and <a href="docs/prompts/decode.md">decode.md</a>.</span></div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="row">
+        <span><span class="it">Autore</span><span class="en">Author</span>: <strong>Marco Andreacchio</strong> · <a href="https://github.com/marcoand75" target="_blank" rel="noopener noreferrer">marcoand75</a></span>
+        <a href="https://marcoand75.github.io/" class="footer-general" data-i18n="footer.general">← Torna al sito generale</a>
+      </div>
+      <div class="row footer-meta">
+        <span data-i18n="footer.note">Sito statico bilingue. Analytics GA4 con IP anonimizzato.</span>
+        <a href="https://github.com/marcoand75/marcoand75-llmwiki" data-i18n="footer.repo">Repository</a>
+        <a href="LICENSE" data-i18n="footer.license">Licenza</a>
+        <span><span data-i18n="footer.updated">Aggiornato il</span> <time datetime="2026-12-04">4 December 2026</time></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
